@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Skin Bloom</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css?family=Merriweather:700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+
+<!-- Sign In Popup -->
+<div id="signin-popup" class="signin-popup-bg" style="display:none;">
+  <div class="signin-popup">
+    <button class="signin-close" onclick="document.getElementById('signin-popup').style.display='none'">&times;</button>
+    <div class="signin-content">
+      <h2>Sign in</h2>
+      <p>Please enter your details.</p>
+      <button class="signin-apple"><img src="ios.webp" alt="Apple" style="height:20px;vertical-align:middle;margin-right:8px;">Log in with apple</button>
+      <div class="signin-divider"><span>or</span></div>
+      <form>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <div class="signin-options">
+          <label><input type="checkbox"> Remember</label>
+          <a href="#" class="signin-forgot">forgot password?</a>
+        </div>
+        <button type="submit" class="signin-submit">Log in</button>
+      </form>
+      <div class="signin-footer">
+        Don’t have an account? <a href="signup.html">Sign Up</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<body>
+  <header class="navbar">
+    <div class="logo">
+      <img src="logo2.png" alt="Lustra Belle Logo">
+      <span class="logoname">Skin Bloom</span><span class="logo-subtitle">- CRM</span>
+    </div>
+    <nav class="nav-center">
+      <ul class="nav-links">
+        <li><a href="homepage.html" class="active">HOME</a></li>
+        <li><a href="about.html">ABOUT US</a></li>
+        <li><a href="help.html">HELP</a></li>
+        <li><a href="contact.html">CONTACT</a></li>
+        <li><a href="#" id="signin-trigger">SIGN IN</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="hero-section">
+    <div class="hero-content">
+      <h1>Manage Customers,<br>Close Deals, Grow Faster.</h1>
+      <p>The all-in-one CRM that helps businesses build better customer relationships, streamline sales, and grow revenue faster.</p>
+      <div class="buttons">
+        <a href="#" class="btn-outline" id="login-btn">LOG IN</a>
+        <a href="#" class="btn-filled">GET STARTED</a>
+      </div>
+    </div>
+    <div class="makeup">
+      <img src="makeup.png!sw800" alt="Brush Stroke"/>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 Skin Bloom - CRM. All rights reserved.</p>
+    <ul class="footer-links">
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="terms.html">Terms of Service</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+  </footer>
+
+  <script>
+    const navLinks = document.querySelectorAll('.nav-links a');
+  const currentPage = location.pathname.split('/').pop();
+
+  navLinks.forEach(link => {
+    if (link.getAttribute('href') === currentPage) {
+      link.classList.add('active');
+    } else {
+      link.classList.remove('active');
+    }
+  });
+
+  document.getElementById('signin-trigger').onclick = function(e) {
+    e.preventDefault();
+    document.getElementById('signin-popup').style.display = 'flex';
+  };
+
+  document.getElementById('login-btn').onclick = function(e) {
+    e.preventDefault();
+    document.getElementById('signin-popup').style.display = 'flex';
+  };
+  </script>
+
+</body>
+</html>
